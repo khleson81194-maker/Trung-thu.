@@ -1,0 +1,147 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Trung Thu Lung Linh</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to top, #0a0a1a, #000);
+      overflow: hidden;
+      font-family: sans-serif;
+    }
+
+    /* Mặt trăng */
+    .moon {
+      position: absolute;
+      top: 60px;
+      right: 100px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, #ddd 70%);
+      box-shadow: 0 0 60px #fff;
+    }
+
+    /* Thỏ ngọc */
+    .rabbit {
+      position: absolute;
+      bottom: 30px;
+      right: 120px;
+      width: 60px;
+      height: 80px;
+      background: #fff;
+      border-radius: 50% 50% 40% 40%;
+      box-shadow: 0 0 10px rgba(255,255,255,0.8);
+      animation: hop 4s ease-in-out infinite;
+    }
+    .rabbit::before {
+      content: "";
+      position: absolute;
+      width: 30px;
+      height: 40px;
+      background: #fff;
+      border-radius: 50%;
+      top: -25px;
+      left: 5px;
+    }
+    .rabbit::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: #000;
+      border-radius: 50%;
+      top: 10px;
+      left: 20px;
+    }
+    @keyframes hop {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Đèn lồng */
+    .lantern {
+      position: absolute;
+      width: 60px;
+      height: 80px;
+      background: radial-gradient(circle at center, #ff6, #f60);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      box-shadow: 0 0 20px rgba(255, 200, 50, 0.8);
+      animation: float 10s linear infinite;
+    }
+    .lantern::after {
+      content: "";
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 20px;
+      background: #444;
+    }
+
+    /* Sao lấp lánh */
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 2s infinite;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(100vh) scale(1); opacity: 0; }
+      20%  { opacity: 1; }
+      100% { transform: translateY(-150px) scale(1.1); opacity: 0; }
+    }
+
+    @keyframes twinkle {
+      0%,100% { opacity: 0.8; }
+      50% { opacity: 0.2; }
+    }
+  </style>
+</head>
+<body>
+  <div class="moon"></div>
+  <div class="rabbit"></div>
+
+  <script>
+    // Tạo đèn lồng nhiều màu
+    const colors = [
+      "radial-gradient(circle at center, #ff6, #f60)",
+      "radial-gradient(circle at center, #6ff, #06f)",
+      "radial-gradient(circle at center, #f6f, #c0f)",
+      "radial-gradient(circle at center, #6f6, #0c0)"
+    ];
+
+    function createLantern() {
+      const lantern = document.createElement("div");
+      lantern.className = "lantern";
+      lantern.style.left = Math.random() * window.innerWidth + "px";
+      lantern.style.background = colors[Math.floor(Math.random()*colors.length)];
+      lantern.style.animationDuration = (8 + Math.random()*6) + "s";
+      document.body.appendChild(lantern);
+      setTimeout(() => lantern.remove(), 14000);
+    }
+
+    // Tạo sao
+    function createStar() {
+      const star = document.createElement("div");
+      star.className = "star";
+      star.style.left = Math.random() * window.innerWidth + "px";
+      star.style.top = Math.random() * window.innerHeight/2 + "px";
+      document.body.appendChild(star);
+      setTimeout(() => star.remove(), 4000);
+    }
+
+    setInterval(createLantern, 1200);
+    setInterval(createStar, 300);
+  </script>
+</body>
+</html>
+```
